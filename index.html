@@ -4,31 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Browse the mopt-rs example repository.">
+  <meta name="description" content="Browse files and directories in the mopt-rs example repository.">
   <title>mopt_rs_example — Repository Browser</title>
   <style>
     :root {
       color-scheme: light dark;
       --bg: #ffffff;
       --panel: #f6f8fa;
-      --panel-hover: #eef2f6;
+      --hover: #eef2f6;
       --text: #1f2328;
       --muted: #656d76;
       --border: #d1d9e0;
       --link: #0969da;
-      --accent: #1f883d;
+      --danger: #cf222e;
       --shadow: 0 1px 2px rgba(31,35,40,.06);
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #0d1117;
         --panel: #161b22;
-        --panel-hover: #212830;
+        --hover: #212830;
         --text: #e6edf3;
         --muted: #9198a1;
         --border: #30363d;
         --link: #4493f8;
-        --accent: #3fb950;
+        --danger: #ff7b72;
         --shadow: none;
       }
     }
@@ -46,28 +46,30 @@
     h1 { margin: 0; font-size: clamp(25px, 4vw, 34px); line-height: 1.2; letter-spacing: -.035em; }
     .subtitle { margin: 8px 0 0; color: var(--muted); }
     .top-links { display: flex; flex-wrap: wrap; gap: 8px; }
-    .top-links a, .crumb, .up-button {
+    .top-links a, .crumb, .refresh {
       display: inline-flex; align-items: center; gap: 7px;
       border: 1px solid var(--border); border-radius: 7px;
       padding: 7px 11px; background: var(--panel); color: var(--text);
-      font-size: 13px; white-space: nowrap;
+      font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer;
     }
-    .top-links a:hover, .crumb:hover, .up-button:hover { background: var(--panel-hover); text-decoration: none; }
+    .top-links a:hover, .crumb:hover, .refresh:hover { background: var(--hover); text-decoration: none; }
     .browser { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
     .browser-head { padding: 14px 16px; background: var(--panel); border-bottom: 1px solid var(--border); }
     .toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .breadcrumbs { display: flex; align-items: center; gap: 7px; flex: 1 1 420px; min-width: 0; flex-wrap: wrap; }
     .crumb { padding: 4px 8px; font-size: 13px; }
-    .crumb.current { background: transparent; border-color: transparent; color: var(--text); font-weight: 600; }
+    .crumb.current { background: transparent; border-color: transparent; color: var(--text); font-weight: 600; cursor: default; }
+    .crumb:disabled { opacity: 1; }
     .slash { color: var(--muted); }
-    .search { flex: 0 1 240px; min-width: 180px; }
+    .tools { display: flex; gap: 8px; flex: 0 1 340px; }
+    .search { flex: 1; min-width: 130px; }
     .search input {
       width: 100%; border: 1px solid var(--border); border-radius: 7px;
       padding: 8px 10px; background: var(--bg); color: var(--text); font: inherit; font-size: 13px;
     }
     .search input:focus { outline: 2px solid var(--link); outline-offset: 1px; }
     .summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; color: var(--muted); font-size: 12px; }
-    .table-head, .entry { display: grid; grid-template-columns: minmax(0, 1fr) 110px 150px; align-items: center; gap: 12px; padding: 11px 16px; }
+    .table-head, .entry { display: grid; grid-template-columns: minmax(0, 1fr) 120px 120px; align-items: center; gap: 12px; padding: 11px 16px; }
     .table-head { color: var(--muted); background: var(--bg); border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 600; }
     .entry { min-height: 49px; border-bottom: 1px solid var(--border); }
     .entry:last-child { border-bottom: 0; }
@@ -80,7 +82,7 @@
     .kind, .size { color: var(--muted); font-size: 12px; }
     .size { text-align: right; font-variant-numeric: tabular-nums; }
     .empty, .message { padding: 28px 16px; text-align: center; color: var(--muted); }
-    .message.error { color: #cf222e; }
+    .message.error { color: var(--danger); }
     .footer { margin-top: 16px; color: var(--muted); font-size: 12px; }
     .footer a { color: inherit; text-decoration: underline; }
     @media (max-width: 620px) {
@@ -89,7 +91,8 @@
       .top-links { margin-top: 16px; }
       .table-head, .entry { grid-template-columns: minmax(0, 1fr) 80px; }
       .table-head > :last-child, .entry > :last-child { display: none; }
-      .search { flex: 1 1 100%; }
+      .tools { flex: 1 1 100%; }
+      .refresh { padding-inline: 9px; }
     }
   </style>
 </head>
@@ -110,12 +113,15 @@
       <div class="browser-head">
         <div class="toolbar">
           <nav id="breadcrumbs" class="breadcrumbs" aria-label="Breadcrumb"></nav>
-          <label class="search">
-            <input id="filter" type="search" placeholder="Search this directory" autocomplete="off" aria-label="Filter entries">
-          </label>
+          <div class="tools">
+            <label class="search">
+              <input id="filter" type="search" placeholder="Search this directory" autocomplete="off" aria-label="Filter entries">
+            </label>
+            <button id="refresh" class="refresh" type="button" title="Reload repository tree">Refresh</button>
+          </div>
         </div>
         <div class="summary">
-          <span id="status" role="status" aria-live="polite">Loading repository contents…</span>
+          <span id="status" role="status" aria-live="polite">Loading repository tree…</span>
           <span>branch: main</span>
         </div>
       </div>
@@ -128,7 +134,8 @@
     </section>
 
     <p class="footer">
-      Directory listings are retrieved from the GitHub API. Files open from raw.githubusercontent.com.
+      This page reads the latest directory tree from the public GitHub repository when opened or refreshed.
+      New folders and files are detected automatically. Files open on GitHub.
       Repository: <a href="https://github.com/ss0832/mopt_rs_example" target="_blank" rel="noopener noreferrer">ss0832/mopt_rs_example</a>
     </p>
   </main>
@@ -140,20 +147,27 @@
       const OWNER = 'ss0832';
       const REPO = 'mopt_rs_example';
       const BRANCH = 'main';
-      const API_ROOT = `https://api.github.com/repos/${OWNER}/${REPO}/contents`;
-      const RAW_ROOT = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}`;
+      const TREE_API = `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
+      const GITHUB_ROOT = `https://github.com/${OWNER}/${REPO}/tree/${BRANCH}`;
+      const GITHUB_BLOB = `https://github.com/${OWNER}/${REPO}/blob/${BRANCH}`;
 
       const listing = document.getElementById('listing');
       const breadcrumbs = document.getElementById('breadcrumbs');
       const status = document.getElementById('status');
       const filterInput = document.getElementById('filter');
-      const cache = new Map();
+      const refreshButton = document.getElementById('refresh');
+
+      let directories = new Map();
+      let files = new Map();
       let currentPath = '';
       let currentEntries = [];
+      let loadToken = 0;
 
-      function encodePath(path) {
-        return path.split('/').filter(Boolean).map(encodeURIComponent).join('/');
-      }
+      const nameOf = path => path.split('/').filter(Boolean).pop() || REPO;
+      const parentOf = path => {
+        const i = path.lastIndexOf('/');
+        return i < 0 ? '' : path.slice(0, i);
+      };
 
       function formatSize(bytes) {
         if (typeof bytes !== 'number') return '—';
@@ -170,17 +184,96 @@
         listing.appendChild(div);
       }
 
+      function sortEntries(entries) {
+        return entries.sort((a, b) => {
+          if (a.type !== b.type) return a.type === 'dir' ? -1 : 1;
+          return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' });
+        });
+      }
+
+      function buildTree(tree) {
+        directories = new Map([['', { name: REPO, path: '', type: 'dir' }]]);
+        files = new Map();
+
+        for (const item of tree) {
+          if (!item || typeof item.path !== 'string') continue;
+          if (item.type === 'tree') {
+            directories.set(item.path, {
+              name: nameOf(item.path), path: item.path, type: 'dir'
+            });
+          } else if (item.type === 'blob') {
+            files.set(item.path, {
+              name: nameOf(item.path), path: item.path, type: 'file', size: item.size
+            });
+          }
+        }
+      }
+
+      async function loadTree(force = false) {
+        if (!force && directories.size > 1) return;
+        const token = ++loadToken;
+        status.textContent = 'Loading repository tree…';
+        setMessage('Loading…');
+        refreshButton.disabled = true;
+
+        try {
+          const response = await fetch(TREE_API, {
+            method: 'GET',
+            headers: { 'Accept': 'application/vnd.github+json' },
+            cache: 'no-store'
+          });
+
+          if (token !== loadToken) return;
+          if (response.status === 403 || response.status === 429) {
+            const remaining = response.headers.get('x-ratelimit-remaining');
+            throw new Error(`GitHub API request limit reached or access denied${remaining === '0' ? '. Please try again later.' : '.'}`);
+          }
+          if (!response.ok) {
+            throw new Error(`GitHub API returned ${response.status} ${response.statusText}.`);
+          }
+
+          const data = await response.json();
+          if (!Array.isArray(data.tree)) {
+            throw new Error('The GitHub API response did not contain a repository tree.');
+          }
+          if (data.truncated) {
+            throw new Error('The repository tree is too large for a single recursive API response.');
+          }
+
+          buildTree(data.tree);
+          status.textContent = `Loaded ${directories.size - 1} directories and ${files.size} files`;
+          renderCurrentDirectory();
+        } catch (error) {
+          if (token !== loadToken) return;
+          status.textContent = 'Failed to load repository tree';
+          setMessage(`${error.message || 'An unknown error occurred.'} You can still open the repository on GitHub using the link above.`, true);
+        } finally {
+          if (token === loadToken) refreshButton.disabled = false;
+        }
+      }
+
+      function entriesFor(path) {
+        const entries = [];
+        for (const dir of directories.values()) {
+          if (dir.path && parentOf(dir.path) === path) entries.push(dir);
+        }
+        for (const file of files.values()) {
+          if (parentOf(file.path) === path) entries.push(file);
+        }
+        return sortEntries(entries);
+      }
+
       function renderBreadcrumbs(path) {
         breadcrumbs.replaceChildren();
-        const parts = path ? path.split('/') : [];
         const root = document.createElement('button');
         root.type = 'button';
-        root.className = `crumb${parts.length === 0 ? ' current' : ''}`;
+        root.className = `crumb${path === '' ? ' current' : ''}`;
         root.textContent = REPO;
-        root.disabled = parts.length === 0;
+        root.disabled = path === '';
         root.addEventListener('click', () => navigate(''));
         breadcrumbs.appendChild(root);
 
+        const parts = path ? path.split('/') : [];
         let accumulated = '';
         parts.forEach((part, index) => {
           const slash = document.createElement('span');
@@ -217,7 +310,6 @@
 
           const nameCell = document.createElement('div');
           nameCell.className = 'entry-name';
-
           const icon = document.createElement('span');
           icon.setAttribute('aria-hidden', 'true');
           icon.textContent = entry.type === 'dir' ? '📁' : '📄';
@@ -234,16 +326,18 @@
             const link = document.createElement('a');
             link.className = 'file-link';
             link.textContent = entry.name;
-            link.href = `${RAW_ROOT}/${encodePath(entry.path)}`;
+            link.href = `${GITHUB_BLOB}/${entry.path.split('/').map(encodeURIComponent).join('/')}`;
             link.target = '_blank';
             link.rel = 'noopener noreferrer';
-            link.title = 'Open file in a new tab';
+            link.title = 'Open file on GitHub';
             nameCell.appendChild(link);
           }
 
           const typeCell = document.createElement('span');
           typeCell.className = 'kind';
-          typeCell.textContent = entry.type === 'dir' ? 'Directory' : (entry.name.includes('.') ? entry.name.split('.').pop().toUpperCase() : 'File');
+          typeCell.textContent = entry.type === 'dir'
+            ? 'Directory'
+            : (entry.name.includes('.') ? entry.name.split('.').pop().toUpperCase() : 'File');
 
           const sizeCell = document.createElement('span');
           sizeCell.className = 'size';
@@ -255,72 +349,43 @@
         listing.appendChild(fragment);
       }
 
-      async function loadDirectory(path) {
-        currentPath = path;
-        currentEntries = [];
-        renderBreadcrumbs(path);
-        filterInput.value = '';
-        status.textContent = 'Loading…';
-        setMessage('Loading…');
-
-        try {
-          let entries = cache.get(path);
-          if (!entries) {
-            const suffix = path ? `/${encodePath(path)}` : '';
-            const response = await fetch(`${API_ROOT}${suffix}?ref=${encodeURIComponent(BRANCH)}`, {
-              headers: { 'Accept': 'application/vnd.github+json' }
-            });
-
-            if (response.status === 403 || response.status === 429) {
-              throw new Error('The GitHub API rate limit may have been reached. Please wait a moment and reload the page.');
-            }
-            if (!response.ok) {
-              throw new Error(`GitHub API error: ${response.status} ${response.statusText}`);
-            }
-            const data = await response.json();
-            if (!Array.isArray(data)) {
-              throw new Error('Unable to retrieve the directory listing.');
-            }
-            entries = data
-              .filter(item => item.type === 'dir' || item.type === 'file')
-              .sort((a, b) => {
-                if (a.type !== b.type) return a.type === 'dir' ? -1 : 1;
-                return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' });
-              });
-            cache.set(path, entries);
-          }
-
-          // Ignore stale responses if the user navigated while a request was in flight.
-          if (currentPath !== path) return;
-          currentEntries = entries;
-          renderEntries(entries);
-          const folderCount = entries.filter(item => item.type === 'dir').length;
-          const fileCount = entries.filter(item => item.type === 'file').length;
-          status.textContent = `${folderCount} directories · ${fileCount} files`;
-        } catch (error) {
-          if (currentPath !== path) return;
-          status.textContent = 'Failed to load';
-          setMessage(error.message || 'An unknown error occurred.', true);
+      function renderCurrentDirectory() {
+        if (currentPath && !directories.has(currentPath)) {
+          currentPath = '';
+          const url = new URL(window.location.href);
+          url.searchParams.delete('path');
+          history.replaceState({ path: '' }, '', url);
         }
+        renderBreadcrumbs(currentPath);
+        currentEntries = entriesFor(currentPath);
+        renderEntries(currentEntries);
       }
 
-      function navigate(path) {
-        const safePath = path.replace(/^\/+|\/+$/g, '');
+      function navigate(path, addHistory = true) {
+        const safePath = String(path).replace(/^\/+|\/+$/g, '');
+        if (safePath && !directories.has(safePath)) return;
+        currentPath = safePath;
+        filterInput.value = '';
         const url = new URL(window.location.href);
         if (safePath) url.searchParams.set('path', safePath);
         else url.searchParams.delete('path');
-        history.pushState({ path: safePath }, '', url);
-        loadDirectory(safePath);
+        if (addHistory) history.pushState({ path: safePath }, '', url);
+        else history.replaceState({ path: safePath }, '', url);
+        renderCurrentDirectory();
       }
 
       filterInput.addEventListener('input', () => renderEntries(currentEntries));
+      refreshButton.addEventListener('click', () => loadTree(true));
       window.addEventListener('popstate', () => {
         const path = new URLSearchParams(window.location.search).get('path') || '';
-        loadDirectory(path);
+        navigate(path, false);
       });
 
       const initialPath = new URLSearchParams(window.location.search).get('path') || '';
-      loadDirectory(initialPath);
+      currentPath = initialPath;
+      loadTree(true).then(() => {
+        if (directories.has(initialPath)) navigate(initialPath, false);
+      });
     })();
   </script>
 </body>
