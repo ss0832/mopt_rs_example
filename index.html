@@ -1,6 +1,5 @@
 ---
 layout: null
-permalink: /
 ---
 <!doctype html>
 <html lang="en">
@@ -8,93 +7,59 @@ permalink: /
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Browse files and directories in the mopt-rs example repository.">
+  <meta name="description" content="Browse computational examples and results generated with mopt-rs.">
   <title>mopt_rs_example — Repository Browser</title>
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #ffffff;
-      --panel: #f6f8fa;
-      --hover: #eef2f6;
-      --text: #1f2328;
-      --muted: #656d76;
-      --border: #d1d9e0;
-      --link: #0969da;
-      --danger: #cf222e;
-      --shadow: 0 1px 2px rgba(31,35,40,.06);
+      --bg: #fff; --panel: #f6f8fa; --hover: #eef2f6; --text: #1f2328;
+      --muted: #656d76; --border: #d1d9e0; --link: #0969da; --shadow: 0 1px 2px rgba(31,35,40,.06);
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0d1117;
-        --panel: #161b22;
-        --hover: #212830;
-        --text: #e6edf3;
-        --muted: #9198a1;
-        --border: #30363d;
-        --link: #4493f8;
-        --danger: #ff7b72;
-        --shadow: none;
+        --bg: #0d1117; --panel: #161b22; --hover: #212830; --text: #e6edf3;
+        --muted: #9198a1; --border: #30363d; --link: #4493f8; --shadow: none;
       }
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 15px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     a { color: var(--link); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .wrap { width: min(1040px, calc(100% - 32px)); margin: 0 auto; padding: 42px 0 56px; }
-    header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
+    .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0 56px; }
+    header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
     h1 { margin: 0; font-size: clamp(25px, 4vw, 34px); line-height: 1.2; letter-spacing: -.035em; }
     .subtitle { margin: 8px 0 0; color: var(--muted); }
     .top-links { display: flex; flex-wrap: wrap; gap: 8px; }
-    .top-links a, .crumb, .refresh {
-      display: inline-flex; align-items: center; gap: 7px;
-      border: 1px solid var(--border); border-radius: 7px;
-      padding: 7px 11px; background: var(--panel); color: var(--text);
-      font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer;
-    }
-    .top-links a:hover, .crumb:hover, .refresh:hover { background: var(--hover); text-decoration: none; }
+    .top-links a, .crumb { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--border); border-radius: 7px; padding: 7px 11px; background: var(--panel); color: var(--text); font-size: 13px; white-space: nowrap; }
+    .top-links a:hover, .crumb:hover { background: var(--hover); text-decoration: none; }
     .browser { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
     .browser-head { padding: 14px 16px; background: var(--panel); border-bottom: 1px solid var(--border); }
     .toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .breadcrumbs { display: flex; align-items: center; gap: 7px; flex: 1 1 420px; min-width: 0; flex-wrap: wrap; }
-    .crumb { padding: 4px 8px; font-size: 13px; }
+    .crumb { padding: 4px 8px; font-size: 13px; cursor: pointer; }
     .crumb.current { background: transparent; border-color: transparent; color: var(--text); font-weight: 600; cursor: default; }
-    .crumb:disabled { opacity: 1; }
     .slash { color: var(--muted); }
-    .tools { display: flex; gap: 8px; flex: 0 1 340px; }
-    .search { flex: 1; min-width: 130px; }
-    .search input {
-      width: 100%; border: 1px solid var(--border); border-radius: 7px;
-      padding: 8px 10px; background: var(--bg); color: var(--text); font: inherit; font-size: 13px;
-    }
+    .search { flex: 0 1 250px; min-width: 180px; }
+    .search input { width: 100%; border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; background: var(--bg); color: var(--text); font: inherit; font-size: 13px; }
     .search input:focus { outline: 2px solid var(--link); outline-offset: 1px; }
-    .summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; color: var(--muted); font-size: 12px; }
-    .table-head, .entry { display: grid; grid-template-columns: minmax(0, 1fr) 150px; align-items: center; gap: 12px; padding: 11px 16px; }
-    .table-head { color: var(--muted); background: var(--bg); border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 600; }
-    .entry { min-height: 49px; border-bottom: 1px solid var(--border); }
+    .summary { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; color: var(--muted); font-size: 12px; }
+    .table-head, .entry { display: grid; grid-template-columns: minmax(0, 1fr) 120px 120px; align-items: center; gap: 12px; padding: 11px 16px; }
+    .table-head { color: var(--muted); border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 600; }
+    .entry { min-height: 48px; border-bottom: 1px solid var(--border); }
     .entry:last-child { border-bottom: 0; }
     .entry:hover { background: var(--panel); }
     .entry-name { display: flex; align-items: center; gap: 10px; min-width: 0; overflow-wrap: anywhere; }
-    .entry-name a, .entry-name button { font: inherit; }
-    .folder-button { border: 0; padding: 0; background: transparent; color: var(--link); cursor: pointer; text-align: left; }
-    .folder-button:hover { text-decoration: underline; }
-    .file-link { overflow-wrap: anywhere; }
-    .kind { color: var(--muted); font-size: 12px; }
-    .empty, .message { padding: 28px 16px; text-align: center; color: var(--muted); }
-    .message.error { color: var(--danger); }
+    .kind, .size { color: var(--muted); font-size: 12px; }
+    .size { text-align: right; }
+    .message { padding: 28px 16px; text-align: center; color: var(--muted); }
     .footer { margin-top: 16px; color: var(--muted); font-size: 12px; }
-    .footer a { color: inherit; text-decoration: underline; }
     @media (max-width: 620px) {
-      .wrap { width: min(100% - 20px, 1040px); padding-top: 25px; }
+      .wrap { width: min(100% - 20px, 1080px); padding-top: 24px; }
       header { display: block; }
       .top-links { margin-top: 16px; }
-      .table-head, .entry { grid-template-columns: minmax(0, 1fr) 80px; }
-      .tools { flex: 1 1 100%; }
-      .refresh { padding-inline: 9px; }
+      .table-head, .entry { grid-template-columns: minmax(0, 1fr) 82px; }
+      .table-head > :last-child, .entry > :last-child { display: none; }
+      .search { flex: 1 1 100%; }
     }
   </style>
 </head>
@@ -107,7 +72,7 @@ permalink: /
       </div>
       <nav class="top-links" aria-label="Repository links">
         <a href="https://github.com/ss0832/mopt_rs_example" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="https://github.com/ss0832/mopt_rs_example/blob/main/README.md" target="_blank" rel="noopener noreferrer">README ↗</a>
+        <a href="https://github.com/ss0832/mopt_rs_example/blob/main/README.md" target="_blank" rel="noopener noreferrer">Repository README ↗</a>
       </nav>
     </header>
 
@@ -115,257 +80,191 @@ permalink: /
       <div class="browser-head">
         <div class="toolbar">
           <nav id="breadcrumbs" class="breadcrumbs" aria-label="Breadcrumb"></nav>
-          <div class="tools">
-            <label class="search">
-              <input id="filter" type="search" placeholder="Search this directory" autocomplete="off" aria-label="Filter entries">
-            </label>
-            <button id="refresh" class="refresh" type="button" title="Return to repository root">Root</button>
-          </div>
+          <label class="search"><input id="filter" type="search" placeholder="Search this directory" autocomplete="off" aria-label="Filter entries"></label>
         </div>
-        <div class="summary">
-          <span id="status" role="status" aria-live="polite">Preparing repository index…</span>
-          <span>branch: main</span>
-        </div>
+        <div class="summary"><span id="status" role="status" aria-live="polite">Preparing file index…</span><span>branch: main</span></div>
       </div>
-      <div class="table-head" aria-hidden="true">
-        <span>Name</span><span>Type</span>
-      </div>
-      <div id="listing" aria-live="polite">
-        <div class="message">Loading…</div>
-      </div>
+      <div class="table-head" aria-hidden="true"><span>Name</span><span>Type</span><span style="text-align:right">Size</span></div>
+      <div id="listing" aria-live="polite"><div class="message">Loading…</div></div>
     </section>
-
-    <p class="footer">
-      This directory index is generated by GitHub Pages during its Jekyll build. It does not call the GitHub API.
-      New files and directories appear automatically after the next Pages deployment.
-      Files open in the GitHub repository.
-      Repository: <a href="https://github.com/ss0832/mopt_rs_example" target="_blank" rel="noopener noreferrer">ss0832/mopt_rs_example</a>
-    </p>
+    <p class="footer">This directory index is generated by Jekyll when GitHub Pages is built. Markdown files open in GitHub’s rendered view; HTML files open directly on GitHub Pages. No GitHub API calls are made by this page.</p>
   </main>
 
-  <!-- Jekyll expands this list at deployment time from the repository's own files. -->
-  <script type="application/json" id="source-files">
-  [
-    {%- assign all_files = site.static_files | concat: site.pages | sort: "path" -%}
-    {%- assign emitted = false -%}
-    {%- for item in all_files -%}
-      {%- assign source_path = item.path | remove_first: "/" -%}
-      {%- unless source_path == "index.html" or source_path == "" -%}
-        {%- if emitted -%},{%- endif -%}
-        {{- source_path | jsonify -}}
-        {%- assign emitted = true -%}
-      {%- endunless -%}
-    {%- endfor -%}
-  ]
-  </script>
-
   <script>
-    (() => {
-      'use strict';
+    'use strict';
+    // Jekyll supplies every published page and static file at build time.
+    // The directory tree is assembled from their original repository paths.
+    const REPOSITORY_FILES = [
+      {% assign all_files = site.pages | concat: site.static_files | sort: 'path' %}
+      {% for file in all_files %}
+        {% assign source_path = file.path | remove_first: '/' %}
+        {% assign output_url = file.url | default: file.path %}
+        {% if source_path != 'index.html' and output_url %}
+          { path: {{ source_path | jsonify }}, url: {{ output_url | jsonify }}, ext: {{ file.extname | jsonify }} },
+        {% endif %}
+      {% endfor %}
+    ];
 
-      const OWNER = 'ss0832';
-      const REPO = 'mopt_rs_example';
-      const BRANCH = 'main';
-      const GITHUB_BLOB = `https://github.com/${OWNER}/${REPO}/blob/${BRANCH}`;
+    (() => {
+      const SITE_BASE = '/mopt_rs_example';
       const listing = document.getElementById('listing');
       const breadcrumbs = document.getElementById('breadcrumbs');
       const status = document.getElementById('status');
-      const filterInput = document.getElementById('filter');
-      const rootButton = document.getElementById('refresh');
-
-      let directories = new Map();
-      let files = new Map();
+      const filter = document.getElementById('filter');
+      const root = { name: '', path: '', type: 'dir', children: [] };
+      const directories = new Map([['', root]]);
       let currentPath = '';
       let currentEntries = [];
 
-      const nameOf = path => path.split('/').filter(Boolean).pop() || REPO;
-      const parentOf = path => {
-        const i = path.lastIndexOf('/');
-        return i < 0 ? '' : path.slice(0, i);
+      const joinPath = (a, b) => a ? `${a}/${b}` : b;
+      const displayUrl = url => `${SITE_BASE}${url.startsWith('/') ? url : `/${url}`}`;
+      const githubBlobUrl = path => `https://github.com/ss0832/mopt_rs_example/blob/main/${path.split('/').map(encodeURIComponent).join('/')}`;
+      const sizeText = size => typeof size !== 'number' ? '—' : size < 1024 ? `${size} B` : size < 1048576 ? `${(size / 1024).toFixed(1)} KB` : `${(size / 1048576).toFixed(1)} MB`;
+      const extOf = path => {
+        const name = path.split('/').pop() || '';
+        const dot = name.lastIndexOf('.');
+        return dot > 0 ? name.slice(dot + 1).toLowerCase() : '';
       };
+      const iconOf = entry => entry.type === 'dir' ? '📁' : ['html', 'htm', 'svg'].includes(extOf(entry.path)) ? '🌐' : ['png', 'jpg', 'jpeg', 'gif', 'webp'].includes(extOf(entry.path)) ? '🖼️' : extOf(entry.path) === 'pdf' ? '📕' : '📄';
 
-      function setMessage(message, isError = false) {
-        listing.replaceChildren();
-        const div = document.createElement('div');
-        div.className = `message${isError ? ' error' : ''}`;
-        div.textContent = message;
-        listing.appendChild(div);
-      }
-
-      function sortEntries(entries) {
-        return entries.sort((a, b) => {
-          if (a.type !== b.type) return a.type === 'dir' ? -1 : 1;
-          return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' });
-        });
-      }
-
-      function buildTree(paths) {
-        directories = new Map([['', { name: REPO, path: '', type: 'dir' }]]);
-        files = new Map();
-
-        for (const rawPath of paths) {
-          if (typeof rawPath !== 'string') continue;
-          const path = rawPath.replace(/^\/+|\/+$/g, '');
-          if (!path || path === 'index.html') continue;
-
-          const parts = path.split('/');
-          for (let i = 1; i < parts.length; i++) {
-            const dirPath = parts.slice(0, i).join('/');
-            if (!directories.has(dirPath)) {
-              directories.set(dirPath, { name: nameOf(dirPath), path: dirPath, type: 'dir' });
+      function buildTree() {
+        for (const file of REPOSITORY_FILES) {
+          if (!file.path || file.path.startsWith('_site/')) continue;
+          const parts = file.path.split('/').filter(Boolean);
+          if (!parts.length) continue;
+          let parent = root;
+          let accumulated = '';
+          for (let i = 0; i < parts.length - 1; i++) {
+            accumulated = joinPath(accumulated, parts[i]);
+            let directory = directories.get(accumulated);
+            if (!directory) {
+              directory = { name: parts[i], path: accumulated, type: 'dir', children: [] };
+              directories.set(accumulated, directory);
+              parent.children.push(directory);
             }
+            parent = directory;
           }
-          files.set(path, { name: nameOf(path), path, type: 'file' });
+          const name = parts[parts.length - 1];
+          // Use the rendered Jekyll URL. A README.md therefore links to its HTML output.
+          parent.children.push({ name, path: file.path, url: displayUrl(file.url), type: 'file', ext: file.ext, size: null });
+        }
+        for (const directory of directories.values()) {
+          directory.children.sort((a, b) => {
+            if (a.type !== b.type) return a.type === 'dir' ? -1 : 1;
+            return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' });
+          });
         }
       }
 
-      function entriesFor(path) {
-        const entries = [];
-        for (const dir of directories.values()) {
-          if (dir.path && parentOf(dir.path) === path) entries.push(dir);
-        }
-        for (const file of files.values()) {
-          if (parentOf(file.path) === path) entries.push(file);
-        }
-        return sortEntries(entries);
+      function showMessage(message) {
+        listing.replaceChildren();
+        const node = document.createElement('div');
+        node.className = 'message';
+        node.textContent = message;
+        listing.appendChild(node);
       }
 
       function renderBreadcrumbs(path) {
         breadcrumbs.replaceChildren();
-        const root = document.createElement('button');
-        root.type = 'button';
-        root.className = `crumb${path === '' ? ' current' : ''}`;
-        root.textContent = REPO;
-        root.disabled = path === '';
-        root.addEventListener('click', () => navigate(''));
-        breadcrumbs.appendChild(root);
-
         const parts = path ? path.split('/') : [];
+        const home = document.createElement('a');
+        home.className = `crumb${parts.length === 0 ? ' current' : ''}`;
+        home.href = '?';
+        home.textContent = 'mopt_rs_example';
+        home.addEventListener('click', event => { event.preventDefault(); navigate(''); });
+        breadcrumbs.appendChild(home);
         let accumulated = '';
         parts.forEach((part, index) => {
           const slash = document.createElement('span');
           slash.className = 'slash';
           slash.textContent = '/';
           breadcrumbs.appendChild(slash);
-
-          accumulated = accumulated ? `${accumulated}/${part}` : part;
-          const crumb = document.createElement('button');
-          crumb.type = 'button';
+          accumulated = joinPath(accumulated, part);
+          const crumb = document.createElement('a');
           crumb.className = `crumb${index === parts.length - 1 ? ' current' : ''}`;
+          crumb.href = `?path=${encodeURIComponent(accumulated)}`;
           crumb.textContent = part;
-          crumb.disabled = index === parts.length - 1;
-          const destination = accumulated;
-          crumb.addEventListener('click', () => navigate(destination));
+          const target = accumulated;
+          crumb.addEventListener('click', event => { event.preventDefault(); navigate(target); });
           breadcrumbs.appendChild(crumb);
         });
       }
 
       function renderEntries(entries) {
-        const query = filterInput.value.trim().toLocaleLowerCase();
+        const query = filter.value.trim().toLocaleLowerCase();
         const filtered = entries.filter(entry => entry.name.toLocaleLowerCase().includes(query));
         listing.replaceChildren();
-
-        if (filtered.length === 0) {
-          setMessage(query ? 'No matching items found.' : 'This directory is empty.');
+        if (!filtered.length) {
+          showMessage(query ? 'No matching items found.' : 'This directory is empty.');
           return;
         }
-
         const fragment = document.createDocumentFragment();
         for (const entry of filtered) {
           const row = document.createElement('div');
           row.className = 'entry';
-
-          const nameCell = document.createElement('div');
-          nameCell.className = 'entry-name';
+          const name = document.createElement('div');
+          name.className = 'entry-name';
           const icon = document.createElement('span');
           icon.setAttribute('aria-hidden', 'true');
-          icon.textContent = entry.type === 'dir' ? '📁' : '📄';
-          nameCell.appendChild(icon);
-
+          icon.textContent = iconOf(entry);
+          name.appendChild(icon);
+          const link = document.createElement('a');
+          link.textContent = entry.name;
           if (entry.type === 'dir') {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'folder-button';
-            button.textContent = entry.name;
-            button.addEventListener('click', () => navigate(entry.path));
-            nameCell.appendChild(button);
+            link.href = `?path=${encodeURIComponent(entry.path)}`;
+            link.addEventListener('click', event => { event.preventDefault(); navigate(entry.path); });
           } else {
-            const link = document.createElement('a');
-            link.className = 'file-link';
-            link.textContent = entry.name;
-            link.href = `${GITHUB_BLOB}/${entry.path.split('/').map(encodeURIComponent).join('/')}`;
+            const ext = extOf(entry.path);
+            // GitHub renders Markdown files as formatted HTML even when the source has no Jekyll front matter.
+            link.href = ['md', 'markdown'].includes(ext) ? githubBlobUrl(entry.path) : entry.url;
             link.target = '_blank';
             link.rel = 'noopener noreferrer';
-            link.title = 'Open file on GitHub';
-            nameCell.appendChild(link);
+            link.title = ['md', 'markdown'].includes(ext) ? 'Open rendered Markdown on GitHub' : 'Open file on GitHub Pages';
           }
-
-          const typeCell = document.createElement('span');
-          typeCell.className = 'kind';
-          typeCell.textContent = entry.type === 'dir'
-            ? 'Directory'
-            : (entry.name.includes('.') ? entry.name.split('.').pop().toUpperCase() : 'File');
-
-          row.append(nameCell, typeCell);
+          name.appendChild(link);
+          const kind = document.createElement('span');
+          kind.className = 'kind';
+          kind.textContent = entry.type === 'dir' ? 'Directory' : (extOf(entry.path).toUpperCase() || 'File');
+          const size = document.createElement('span');
+          size.className = 'size';
+          size.textContent = entry.type === 'dir' ? '—' : sizeText(entry.size);
+          row.append(name, kind, size);
           fragment.appendChild(row);
         }
         listing.appendChild(fragment);
       }
 
-      function renderCurrentDirectory() {
-        if (currentPath && !directories.has(currentPath)) {
-          currentPath = '';
+      function navigate(path, push = true) {
+        const normalized = path.split('/').filter(Boolean).join('/');
+        const directory = directories.get(normalized);
+        currentPath = normalized;
+        renderBreadcrumbs(normalized);
+        filter.value = '';
+        if (!directory) {
+          currentEntries = [];
+          showMessage(`Directory not found: ${normalized}`);
+          status.textContent = 'Directory not found';
+          return;
+        }
+        currentEntries = directory.children;
+        renderEntries(currentEntries);
+        const folders = currentEntries.filter(item => item.type === 'dir').length;
+        const files = currentEntries.filter(item => item.type === 'file').length;
+        status.textContent = `${folders} directories · ${files} files`;
+        if (push) {
           const url = new URL(window.location.href);
           url.searchParams.delete('path');
-          history.replaceState({ path: '' }, '', url);
-        }
-        renderBreadcrumbs(currentPath);
-        currentEntries = entriesFor(currentPath);
-        renderEntries(currentEntries);
-      }
-
-      function navigate(path, addHistory = true) {
-        const safePath = String(path).replace(/^\/+|\/+$/g, '');
-        if (safePath && !directories.has(safePath)) return;
-        currentPath = safePath;
-        filterInput.value = '';
-        const url = new URL(window.location.href);
-        if (safePath) url.searchParams.set('path', safePath);
-        else url.searchParams.delete('path');
-        if (addHistory) history.pushState({ path: safePath }, '', url);
-        else history.replaceState({ path: safePath }, '', url);
-        renderCurrentDirectory();
-      }
-
-      function initialize() {
-        try {
-          const raw = document.getElementById('source-files').textContent.trim();
-          const paths = JSON.parse(raw);
-          if (!Array.isArray(paths)) throw new Error('The generated file list is not an array.');
-          buildTree(paths);
-          status.textContent = `Indexed ${directories.size - 1} directories and ${files.size} files`;
-
-          const initialPath = new URLSearchParams(window.location.search).get('path') || '';
-          currentPath = directories.has(initialPath) ? initialPath : '';
-          navigate(currentPath, false);
-        } catch (error) {
-          status.textContent = 'Could not read the generated directory index';
-          setMessage(
-            'The Jekyll template was not processed. Make sure GitHub Pages uses Deploy from a branch and that the repository does not contain a .nojekyll file.',
-            true
-          );
-          console.error(error);
+          if (normalized) url.searchParams.set('path', normalized);
+          history.pushState({ path: normalized }, '', url);
         }
       }
 
-      filterInput.addEventListener('input', () => renderEntries(currentEntries));
-      rootButton.addEventListener('click', () => navigate(''));
-      window.addEventListener('popstate', () => {
-        const path = new URLSearchParams(window.location.search).get('path') || '';
-        navigate(path, false);
-      });
+      filter.addEventListener('input', () => renderEntries(currentEntries));
+      window.addEventListener('popstate', () => navigate(new URLSearchParams(window.location.search).get('path') || '', false));
 
-      initialize();
+      buildTree();
+      const initialPath = new URLSearchParams(window.location.search).get('path') || '';
+      navigate(initialPath, false);
     })();
   </script>
 </body>
