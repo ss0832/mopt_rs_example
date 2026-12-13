@@ -1,0 +1,2 @@
+species_1,species_2,smiles_1,smiles_2,lowest_ts,energy_hartree,relative_kcalmol,barrier_from_1_kcalmol,barrier_from_2_kcalmol,reaction_energy_kcalmol,transition_states
+S1,S2,"C(CCC(=O)C(C)(C)C)=C","C=CCOC(=C)C(C)(C)C",TS8,-427.6763699524,54.8490,54.8490,31.5402,23.3088,6

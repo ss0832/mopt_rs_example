@@ -1,0 +1,14 @@
+id,label,level,energy_hartree,end_1,end_2,height_above_end_1_kcal_mol,height_above_end_2_kcal_mol,method,points,path_converged,ts_searches,job,structure_file,path_file,joined_by
+0,PP0,1,-388.402846237031,EQ13,EQ15,9.1729,10.0441,"neb of the AFIR path",26,false,3,15,structures/PP000000.xyz,paths/PP000000_path.xyz,TS45
+1,PP1,1,-388.402941609516,EQ25,EQ15,10.6144,9.9842,"neb of the AFIR path",25,false,3,416,structures/PP000001.xyz,paths/PP000001_path.xyz,TS40
+2,PP2,1,-388.405421451172,EQ12,EQ8,3.6897,4.6331,"neb of the AFIR path",22,false,2,1054,structures/PP000002.xyz,paths/PP000002_path.xyz,TS117
+3,PP3,1,-388.388164685346,EQ12,EQ7,14.5184,17.9953,"neb of the AFIR path",20,false,3,1061,structures/PP000003.xyz,paths/PP000003_path.xyz,TS14
+4,PP4,1,-388.387945131845,EQ52,EQ46,14.6562,18.1331,"neb of the AFIR path",20,false,1,1075,structures/PP000004.xyz,paths/PP000004_path.xyz,TS153
+5,PP5,1,-388.405632909351,EQ52,EQ6,3.5570,4.5004,"neb of the AFIR path",22,false,1,1077,structures/PP000005.xyz,paths/PP000005_path.xyz,TS110
+6,PP6,1,-388.398024291565,EQ2,EQ7,8.1587,11.8083,"neb of the AFIR path",25,false,2,1152,structures/PP000006.xyz,paths/PP000006_path.xyz,
+7,PP7,1,-388.398051194532,EQ66,EQ46,8.1418,11.7914,"neb of the AFIR path",24,false,2,1188,structures/PP000007.xyz,paths/PP000007_path.xyz,
+8,PP8,1,-388.394781778422,EQ2,EQ7,10.1934,13.8430,"neb of the AFIR path",29,false,3,1283,structures/PP000008.xyz,paths/PP000008_path.xyz,
+9,PP9,1,-388.400160760296,EQ36,EQ37,6.2723,11.3998,"neb of the AFIR path",14,false,1,1371,structures/PP000009.xyz,paths/PP000009_path.xyz,TS49
+10,PP10,1,-388.400146375208,EQ20,EQ14,6.2814,11.4089,"neb of the AFIR path",14,false,1,1410,structures/PP000010.xyz,paths/PP000010_path.xyz,TS23
+11,PP11,1,-388.403955292579,EQ63,EQ3,3.7819,4.6088,"neb of the AFIR path",20,false,1,1451,structures/PP000011.xyz,paths/PP000011_path.xyz,
+12,PP12,1,-388.406307593498,EQ48,EQ22,1.6366,7.0227,"neb of the AFIR path",39,false,3,1617,structures/PP000012.xyz,paths/PP000012_path.xyz,TS125

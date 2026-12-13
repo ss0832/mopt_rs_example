@@ -1,0 +1,5 @@
+id,complex,channel,level,energy_difference_kcal_mol,fragments,job
+0,EQ31,DC0,1,10.1014,C5H6O + HNO2,234
+1,EQ39,DC0,1,10.1014,C5H6O + HNO2,272
+2,EQ43,DC0,1,9.8555,C5H6O + HNO2,390
+3,EQ46,DC0,1,9.7174,C5H6O + HNO2,448

@@ -1,0 +1,5 @@
+species_1,species_2,smiles_1,smiles_2,lowest_ts,energy_hartree,relative_kcalmol,barrier_from_1_kcalmol,barrier_from_2_kcalmol,reaction_energy_kcalmol,transition_states
+S1,S3,"C1C(C[C@@H](I)C1)=O","C(CC=C)C(I)=O",TS76,-567.5661294744,62.0380,62.0380,47.0557,14.9822,1
+S2,S3,"C1C(C[C@H](I)C1)=O","C(CC=C)C(I)=O",TS80,-567.5661294744,62.0380,62.0380,47.0557,14.9822,1
+S3,S4,"C(CC=C)C(I)=O","C1C=CC(=O)C1.I",TS124,-567.5574749190,67.4688,52.4866,50.8077,1.6788,2
+S3,S5,"C(CC=C)C(I)=O","IC(=C)OCC=C",TS15,-567.5567046530,67.9521,52.9699,23.1755,29.7944,6

@@ -1,0 +1,2 @@
+id,label,level,energy_hartree,end_1,end_2,height_above_end_1_kcal_mol,height_above_end_2_kcal_mol,method,points,path_converged,ts_searches,job,structure_file,path_file,joined_by
+0,PP0,1,-501.486159420284,EQ31,EQ34,35.4510,59.9048,"neb of the AFIR path",29,false,1,190,structures/PP000000.xyz,paths/PP000000_path.xyz,

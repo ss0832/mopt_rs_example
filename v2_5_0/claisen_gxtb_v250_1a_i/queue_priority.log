@@ -1,0 +1,3 @@
+# Iter 000753 | queued=1 | finished_jobs=753 | ref_energy=-567.634813558790 Ha | rule=kinetics
+# kinetics by rcmc (Population after 1e4 s): EQ15 2.395e-1, EQ5 2.395e-1, EQ14 9.468e-2
+Node: EQ000074 | Priority: 2.790134389319e-72 | pending_pairs=1 | visits=8 | energy=-567.634813558790 Ha | selected=true

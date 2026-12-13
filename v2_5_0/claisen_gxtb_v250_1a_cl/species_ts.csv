@@ -1,0 +1,3 @@
+species_1,species_2,smiles_1,smiles_2,lowest_ts,energy_hartree,relative_kcalmol,barrier_from_1_kcalmol,barrier_from_2_kcalmol,reaction_energy_kcalmol,transition_states
+S1,S3,"O=C[C@H](Cl)CC=C","C(C=C)O/C=C/Cl",TS15,-730.0435663930,50.2013,50.2013,30.4424,19.7589,2
+S2,S3,"O=C[C@@H](Cl)CC=C","C(C=C)O/C=C/Cl",TS12,-730.0435663930,50.2013,50.2013,30.4424,19.7589,2

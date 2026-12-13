@@ -1,0 +1,262 @@
+{
+  "format": "mopt-rs mapper queue populations",
+  "job": 499,
+  "jobs": 498,
+  "score": "population",
+  "solver": "rcmc",
+  "states": [
+    {
+      "label": "EQ0",
+      "node": 0,
+      "population": 0.0004299207844466805
+    },
+    {
+      "label": "EQ1",
+      "node": 1,
+      "population": 0.002444817522610634
+    },
+    {
+      "label": "EQ2",
+      "node": 2,
+      "population": 0.018541175148520952
+    },
+    {
+      "label": "EQ3",
+      "node": 5,
+      "population": 0.003853800033548962
+    },
+    {
+      "label": "EQ4",
+      "node": 7,
+      "population": 0.00145721875531895
+    },
+    {
+      "label": "EQ5",
+      "node": 10,
+      "population": 0.19935360200989113
+    },
+    {
+      "label": "EQ6",
+      "node": 12,
+      "population": 0.044206056209830695
+    },
+    {
+      "label": "EQ7",
+      "node": 13,
+      "population": 0.0008572218449317359
+    },
+    {
+      "label": "EQ8",
+      "node": 17,
+      "population": 0.05924379632117729
+    },
+    {
+      "label": "EQ9",
+      "node": 19,
+      "population": 0.0000000000000000028156349773327326
+    },
+    {
+      "label": "EQ10",
+      "node": 21,
+      "population": 0.08731238569486566
+    },
+    {
+      "label": "EQ11",
+      "node": 23,
+      "population": 0.014755571429058858
+    },
+    {
+      "label": "EQ12",
+      "node": 26,
+      "population": 0.001215894221149401
+    },
+    {
+      "label": "EQ13",
+      "node": 29,
+      "population": 0.00000000000000000013742383801994268
+    },
+    {
+      "label": "EQ14",
+      "node": 33,
+      "population": 0.0008399939157162768
+    },
+    {
+      "label": "EQ15",
+      "node": 35,
+      "population": 0.0000000000000000006028997364689376
+    },
+    {
+      "label": "EQ16",
+      "node": 37,
+      "population": 0.031533080099729965
+    },
+    {
+      "label": "EQ17",
+      "node": 41,
+      "population": 0.000010006133920851582
+    },
+    {
+      "label": "EQ18",
+      "node": 44,
+      "population": 0.00000000000000000017809084716503946
+    },
+    {
+      "label": "EQ19",
+      "node": 47,
+      "population": 0.0001236021204252466
+    },
+    {
+      "label": "EQ20",
+      "node": 56,
+      "population": 0.0024448175190781474
+    },
+    {
+      "label": "EQ21",
+      "node": 58,
+      "population": 0.0012158942103156017
+    },
+    {
+      "label": "EQ22",
+      "node": 60,
+      "population": 0.00145721858775475
+    },
+    {
+      "label": "EQ23",
+      "node": 62,
+      "population": 0.031533079270125663
+    },
+    {
+      "label": "EQ24",
+      "node": 65,
+      "population": 0.01854117512061476
+    },
+    {
+      "label": "EQ25",
+      "node": 67,
+      "population": 0.08731238754516384
+    },
+    {
+      "label": "EQ26",
+      "node": 69,
+      "population": 0.0000000000000000027428781156179204
+    },
+    {
+      "label": "EQ27",
+      "node": 72,
+      "population": 0.0008572217284010561
+    },
+    {
+      "label": "EQ28",
+      "node": 73,
+      "population": 0.014755571430835569
+    },
+    {
+      "label": "EQ29",
+      "node": 76,
+      "population": 0.04420605620716931
+    },
+    {
+      "label": "EQ30",
+      "node": 79,
+      "population": 0.00042992071427836045
+    },
+    {
+      "label": "EQ31",
+      "node": 83,
+      "population": 0.000000000000000013432634707554482
+    },
+    {
+      "label": "EQ32",
+      "node": 85,
+      "population": 0.19935360192587756
+    },
+    {
+      "label": "EQ33",
+      "node": 89,
+      "population": 0.003853800042133444
+    },
+    {
+      "label": "EQ34",
+      "node": 92,
+      "population": 0.0008399939115189065
+    },
+    {
+      "label": "EQ35",
+      "node": 95,
+      "population": 0.00012360211980761842
+    },
+    {
+      "label": "EQ36",
+      "node": 104,
+      "population": 0.0004931013140275205
+    },
+    {
+      "label": "EQ37",
+      "node": 108,
+      "population": 0.0004931013205288695
+    },
+    {
+      "label": "EQ38",
+      "node": 116,
+      "population": 0.02853277382452656
+    },
+    {
+      "label": "EQ39",
+      "node": 119,
+      "population": 0.03442288375390638
+    },
+    {
+      "label": "EQ40",
+      "node": 126,
+      "population": 0.02853277370771768
+    },
+    {
+      "label": "EQ41",
+      "node": 130,
+      "population": 0.03442288350107541
+    },
+    {
+      "label": "EQ42",
+      "node": 140,
+      "population": 0.0000000000000000008368116351975047
+    },
+    {
+      "label": "EQ43",
+      "node": 143,
+      "population": 0.00000000000000000024927083392530945
+    },
+    {
+      "label": "EQ44",
+      "node": 145,
+      "population": 0.000000000000000000241690676247595
+    },
+    {
+      "label": "EQ45",
+      "node": 149,
+      "population": 0.00000000000000000020929603414173268
+    },
+    {
+      "label": "EQ46",
+      "node": 151,
+      "population": 0.000000000000000004554368051588302
+    },
+    {
+      "label": "EQ47",
+      "node": 153,
+      "population": 0.000000000000000004429271279465826
+    },
+    {
+      "label": "EQ48",
+      "node": 158,
+      "population": 0.000000000000000012830867884451573
+    },
+    {
+      "label": "EQ49",
+      "node": 159,
+      "population": 0.000000000000000004256496948553853
+    }
+  ],
+  "temperature_K": 298.15,
+  "time_s": 10000,
+  "version": 1
+}

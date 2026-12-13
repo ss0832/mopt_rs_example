@@ -1,0 +1,5 @@
+species_1,species_2,smiles_1,smiles_2,lowest_ts,energy_hartree,relative_kcalmol,barrier_from_1_kcalmol,barrier_from_2_kcalmol,reaction_energy_kcalmol,transition_states
+S1,S4,"FC([C@]1(O)CCC=C1)(F)F","C=CCCC(C(F)(F)F)=O",TS114,-607.5522763557,76.4815,76.4815,64.6436,11.8379,1
+S2,S4,"FC([C@@]1(O)CCC=C1)(F)F","C=CCCC(C(F)(F)F)=O",TS156,-607.5522763557,76.4815,76.4815,64.6436,11.8379,1
+S3,S4,"C(F)(F)(C1(CC=CC1)O)F","C=CCCC(C(F)(F)F)=O",TS147,-607.5657255778,68.0420,67.1142,56.2041,10.9101,1
+S4,S5,"C=CCCC(C(F)(F)F)=O","FC(F)(C(OCC=C)=C)F",TS13,-607.5788896455,59.7814,47.9435,28.7582,19.1854,8

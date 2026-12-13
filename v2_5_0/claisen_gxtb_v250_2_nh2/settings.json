@@ -1,0 +1,7 @@
+{
+  "INPUT": [
+    "mapper_claisen_2_nh2.xyz"
+  ],
+  "config_file": "claisen_test_v250_2_nh2.json",
+  "mopt_rs_version": "2.5.0"
+}

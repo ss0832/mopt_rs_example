@@ -1,0 +1,2 @@
+species_1,species_2,smiles_1,smiles_2,lowest_ts,energy_hartree,relative_kcalmol,barrier_from_1_kcalmol,barrier_from_2_kcalmol,reaction_energy_kcalmol,transition_states
+S1,S2,"C(C(Cl)=O)CC=C","C=CCOC(=C)Cl",TS15,-730.0606093953,54.2174,54.2174,23.8709,30.3465,6
