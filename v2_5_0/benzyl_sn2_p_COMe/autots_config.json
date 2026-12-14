@@ -1,0 +1,71 @@
+{
+  "step1_method": "afir_ts",
+  "step1_settings": {
+    "electronic_charge": -1,
+    "keep_angle": [
+      "0.1",
+      "150",
+      "10,7,11"
+    ],
+    "manual_AFIR": [
+      "300",
+      "11",
+      "7"
+    ],
+    "opt_method": [
+      "rsirfo_block_fsb"
+    ],
+    "othersoft": "rgxtb",
+    "shape_conditions": [
+      "3.5",
+      "lt",
+      "7,10"
+    ],
+    "spin_multiplicity": 1,
+    "use_model_hessian": "fischerd3"
+  },
+  "step2_settings": {
+    "NSTEP": 20,
+    "QSMv2": true,
+    "align_distances_energy_predicted": 2,
+    "electronic_charge": -1,
+    "node_distance": 0.3,
+    "othersoft": "rgxtb",
+    "save_pict": true,
+    "spin_multiplicity": 1,
+    "use_model_hessian": "fischerd3"
+  },
+  "step3_settings": {
+    "calc_exact_hess": 5,
+    "electronic_charge": -1,
+    "frequency_analysis": true,
+    "max_trust_radius": 0.2,
+    "opt_method": [
+      "rsirfo_block_bofill"
+    ],
+    "othersoft": "rgxtb",
+    "spin_multiplicity": 1,
+    "tight_convergence_criteria": true
+  },
+  "step4_settings": {
+    "calc_exact_hess": 10,
+    "electronic_charge": -1,
+    "frequency_analysis": true,
+    "intrinsic_reaction_coordinates": [
+      "0.5",
+      "200",
+      "lqa"
+    ],
+    "opt_method": [
+      "rsirfo_block_bofill"
+    ],
+    "othersoft": "rgxtb",
+    "spin_multiplicity": 1,
+    "step4b_opt_method": [
+      "rsirfo_block_fsb"
+    ],
+    "tight_convergence_criteria": true
+  },
+  "top_n_candidates": 3,
+  "work_dir": "benzyl_sn2_p_COMe"
+}
