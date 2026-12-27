@@ -1,0 +1,63 @@
+{
+  "work_dir": "thiocyanic_acid",
+  "top_n_candidates": 3,
+  "step1_method": "bitss",
+  "run_step4": true,
+  "step1_settings": {
+    "othersoft": "gxtb",
+    "opt_method": [
+      "tr_lbfgs"
+    ],
+    "spin_multiplicity": 1,
+    "electronic_charge": 0,
+    "N_THREAD": 1
+  },
+  "step2_settings": {
+    "othersoft": "gxtb",
+    "NSTEP": 20,
+    "use_model_hessian": "fischerd3",
+    "save_pict": true,
+    "node_distance": 0.3,
+    "align_distances_energy_predicted": 2,
+    "spin_multiplicity": 1,
+    "electronic_charge": 0,
+    "N_THREAD": 1,
+    "QSMv2": true
+  },
+  "step3_settings": {
+    "othersoft": "gxtb",
+    "opt_method": [
+      "rsirfo_block_bofill"
+    ],
+    "calc_exact_hess": 5,
+    "tight_convergence_criteria": true,
+    "max_trust_radius": 0.2,
+    "frequency_analysis": true,
+    "NSTEP": 500,
+    "detect_negative_eigenvalues": false,
+    "spin_multiplicity": 1,
+    "electronic_charge": 0,
+    "N_THREAD": 1,
+    "min_trust_radius": 0.02
+  },
+  "step4_settings": {
+    "othersoft": "gxtb",
+    "opt_method": [
+      "rsirfo_block_bofill"
+    ],
+    "calc_exact_hess": 10,
+    "tight_convergence_criteria": true,
+    "frequency_analysis": true,
+    "intrinsic_reaction_coordinates": [
+      "0.5",
+      "200",
+      "lqa"
+    ],
+    "step4b_opt_method": [
+      "rsirfo_block_fsb"
+    ],
+    "spin_multiplicity": 1,
+    "electronic_charge": 0,
+    "N_THREAD": 1
+  }
+}
