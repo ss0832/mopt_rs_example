@@ -1,0 +1,1 @@
+V. K. Prasad, Z. Pei, S. Edelmann, A. Otero-de-la-Roza, G. A. DiLabio, "BH9, a New Comprehensive Benchmark Data Set for Barrier Heights and Reaction Energies: Assessment of Density Functional Approximations and Basis Set Incompleteness Potentials", J. Chem. Theory Comput. 2022, 18, 151–166. https://doi.org/10.1021/acs.jctc.1c00694
